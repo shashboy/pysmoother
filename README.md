@@ -18,36 +18,58 @@ Code Demo -
 
 1) Fit Univariate Natural Cubic Polynomial Splines
 
-ss = SMOOTHING_SPLINES(X[:,i],Y,penalty = 10)
+ss = SMOOTHING_SPLINES(X[:,i],Y,penalty = 10) 
+
 ss.make_expanded_basis()
+
 ss.make_integral_matrix()
+
 ss.generate_coefficients(plot=True)
+
 
 
 2) Fit Generalized Additive Models for p predictors with one target variable y. 
 
 smoothing_type = {0:'s',1:'1',2:'s'} ## l = Loess, s = Smoothing Splines
+
 gam = GAM(X,Y,penalty=4,smoothing_type=smoothing_type)
+
 print(gam.fit_additive_models(iterations=15))
+
 print(gam.fitted_func)
+
 print(gam.alpha)
+
 print(gam.resid)
 
+
 ##Your Final Fitted Curve will be gam.alpha + gam.fitted_func
+
 plt.plot(Y)
+
 plt.plot(np.sum(gam.fitted_func,axis=1))
+
 plt.show()
 
 
+
 3a) Fit a Weighted Smoothing Spline
+
 wss = WEIGHTED_SMOOTHING_SPLINE(X[:,i],Y,penalty=10,weight=np.ones(len(X)))
+
 wss.make_expanded_basis()
+
 wss.make_integral_matrix()
+
 wss.generate_coefficients(plot=True)
 
+
 3b) Fit the Local Scoring Algorithm for the Additive Logistic Regression Model.
+
 LGAM = ADDITIVE_LOGISTIC_REGRESSION_MODEL(X,Y,penalty=10)
+
 LGAM.model_fit(iterations=10)
+
 
 
 
