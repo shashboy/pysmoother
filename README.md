@@ -14,9 +14,6 @@ Refer - Page 300, Algorithm 9.2, The Elements of Statistical Learning: Data Mini
 4) Fit Local Regression Models to with p predictors. Allowing one to perform smoothing. 
 Refer - Page 200, Local Regression in Rp, The Elements of Statistical Learning: Data Mining, Inference, and Prediction. Second Edition February 2009. Trevor Hastie, Robert Tibshirani, Jerome Friedman
 
-
-
-
 Code Demo - 
 
 1) Fit Univariate Natural Cubic Polynomial Splines
